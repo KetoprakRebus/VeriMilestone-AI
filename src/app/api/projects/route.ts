@@ -34,8 +34,8 @@ export async function POST(req: Request) {
     const body = await req.json();
     const { title, clientName, freelancerName, partnerEmail, rawBrief, totalBudget } = body;
 
-    if (!title || !clientName || !freelancerName || !rawBrief || !totalBudget) {
-      return NextResponse.json({ success: false, error: 'Semua field wajib diisi.' }, { status: 400 });
+    if (!title || !rawBrief || !totalBudget) {
+      return NextResponse.json({ success: false, error: 'Judul, Brief, dan Anggaran wajib diisi.' }, { status: 400 });
     }
 
     const budgetNum = Number(totalBudget);
@@ -104,7 +104,11 @@ export async function POST(req: Request) {
       createdAt: now,
     });
 
-    return NextResponse.json({ success: true, project: newProject, milestones: newMilestones });
+    return NextResponse.json({ 
+      success: true, 
+      id: newProject.id, 
+      project: newProject 
+    }, { status: 201 });
   } catch (error: any) {
     console.error('Create project error:', error);
     return NextResponse.json({ success: false, error: error.message || 'Gagal membuat proyek.' }, { status: 500 });

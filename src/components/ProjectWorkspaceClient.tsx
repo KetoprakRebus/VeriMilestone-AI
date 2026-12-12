@@ -65,19 +65,31 @@ export function ProjectWorkspaceClient({ projectId }: { projectId: string }) {
   const [chatInput, setChatInput] = useState('');
   const [sendingChat, setSendingChat] = useState(false);
 
+  const [loadError, setLoadError] = useState<string | null>(null);
+
   const fetchProject = async () => {
+    setLoading(true);
+    setLoadError(null);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 12000);
+    
     try {
-      const pRes = await safeFetchJson(`/api/projects/${projectId}`);
+      const pRes = await safeFetchJson(`/api/projects/${projectId}`, { signal: controller.signal });
+      clearTimeout(timeout);
+      
       if (pRes.success) {
         setProjectData(pRes.project);
         setMilestones(pRes.milestones);
         setMessages(pRes.messages);
+        
+        const uRes = await safeFetchJson('/api/auth/me');
+        setCurrentUser(uRes.user);
+      } else {
+        setLoadError(pRes.error || 'Proyek tidak ditemukan atau gagal dimuat.');
       }
-      const uRes = await safeFetchJson('/api/auth/me');
-      setCurrentUser(uRes.user);
-      setLoading(false);
-    } catch (e) {
-      console.error(e);
+    } catch (e: any) {
+      setLoadError(e.name === 'AbortError' ? 'Koneksi melambat, silakan muat ulang.' : 'Gagal terhubung ke server.');
+    } finally {
       setLoading(false);
     }
   };
@@ -86,10 +98,28 @@ export function ProjectWorkspaceClient({ projectId }: { projectId: string }) {
     fetchProject();
   }, [projectId]);
 
-  if (loading || !projectData) {
+  if (loading) {
     return (
       <div className="min-h-screen bg-[#F5F7FB] flex items-center justify-center font-bold text-slate-500">
         Memuat Workspace Proyek & Audit AI...
+      </div>
+    );
+  }
+
+  if (loadError || !projectData) {
+    return (
+      <div className="min-h-screen bg-[#F5F7FB] flex items-center justify-center p-4">
+        <div className="bg-white border border-slate-200 rounded-2xl p-8 shadow-sm text-center max-w-sm w-full space-y-6">
+          <div className="text-rose-500 font-extrabold">{loadError || "Proyek tidak ditemukan."}</div>
+          <div className="flex flex-col gap-3">
+            <button onClick={() => window.location.reload()} className="px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold">
+              🔄 Muat Ulang Proyek
+            </button>
+            <Link href="/projects" className="px-4 py-2 border border-slate-300 text-slate-700 rounded-xl text-xs font-bold hover:bg-slate-50">
+              ← Kembali ke Daftar Proyek
+            </Link>
+          </div>
+        </div>
       </div>
     );
   }

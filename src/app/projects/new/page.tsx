@@ -85,7 +85,12 @@ export default function NewProjectPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Gagal membuat proyek');
 
-      router.push(`/projects/${data.project.id}`);
+      const createdId = data?.id || data?.project?.id;
+      if (!createdId || createdId === "undefined") {
+        throw new Error('ID proyek tidak valid dari server.');
+      }
+
+      router.push(`/projects/${createdId}`);
       router.refresh();
     } catch (err: any) {
       setError(err.message);
