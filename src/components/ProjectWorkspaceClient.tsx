@@ -29,10 +29,16 @@ import {
   Check
 } from 'lucide-react';
 
-export function ProjectWorkspaceClient({ projectId }: { projectId?: string }) {
+export function ProjectWorkspaceClient({ projectId, id }: { projectId?: string; id?: string }) {
   const routeParams = useParams<{ id?: string }>();
-  const rawId = projectId || (typeof routeParams?.id === "string" ? routeParams.id : "");
-  const cleanProjectId = rawId && rawId !== "undefined" && rawId !== "null" ? decodeURIComponent(rawId) : ""; 
+  const pathSegment =
+    typeof window !== "undefined"
+      ? window.location.pathname.split("/").filter(Boolean).pop() || ""
+      : "";
+
+  const resolvedId = [projectId, id, routeParams?.id, pathSegment]
+    .map((val) => (typeof val === "string" ? decodeURIComponent(val).trim() : ""))
+    .find((val) => val && val !== "projects" && val !== "undefined" && val !== "null") || "";
 
   const [projectData, setProjectData] = useState<any>(null);
   const [milestones, setMilestones] = useState<any[]>([]);
@@ -73,7 +79,7 @@ export function ProjectWorkspaceClient({ projectId }: { projectId?: string }) {
   const [loadError, setLoadError] = useState<string | null>(null);
 
   const fetchProject = async () => {
-    if (!cleanProjectId) {
+    if (!resolvedId) {
       setLoadError("ID proyek tidak valid.");
       setLoading(false);
       return;
@@ -85,7 +91,7 @@ export function ProjectWorkspaceClient({ projectId }: { projectId?: string }) {
     const timeout = setTimeout(() => controller.abort(), 12000);
     
     try {
-      const pRes = await safeFetchJson(`/api/projects/${cleanProjectId}`, { signal: controller.signal });
+      const pRes = await safeFetchJson(`/api/projects/${encodeURIComponent(resolvedId)}`, { signal: controller.signal });
       clearTimeout(timeout);
       
       if (pRes.success) {
@@ -107,7 +113,7 @@ export function ProjectWorkspaceClient({ projectId }: { projectId?: string }) {
 
   useEffect(() => {
     fetchProject();
-  }, [cleanProjectId]);
+  }, [resolvedId]);
 
   if (loading) {
     return (
@@ -157,7 +163,7 @@ export function ProjectWorkspaceClient({ projectId }: { projectId?: string }) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          projectId: cleanProjectId,
+          projectId: resolvedId,
           milestoneId: selectedMilestoneForDeposit.id,
           paymentChannel,
           idempotencyKey,
@@ -206,7 +212,7 @@ export function ProjectWorkspaceClient({ projectId }: { projectId?: string }) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          projectId: cleanProjectId,
+          projectId: resolvedId,
           milestoneId,
           idempotencyKey,
         }),
@@ -249,7 +255,7 @@ export function ProjectWorkspaceClient({ projectId }: { projectId?: string }) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          projectId: cleanProjectId,
+          projectId: resolvedId,
           title: addonTitle,
           amount: Number(addonCost),
         }),
@@ -276,7 +282,7 @@ export function ProjectWorkspaceClient({ projectId }: { projectId?: string }) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          projectId: cleanProjectId,
+          projectId: resolvedId,
           senderRole,
           senderName,
           content,

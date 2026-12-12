@@ -10,35 +10,48 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
     }
 
     const { id } = await params;
-    const cleanId = decodeURIComponent(id).trim();
+    const cleanId = id ? decodeURIComponent(id).trim() : "";
 
-    // UUID or valid demo slug validation
-    const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(cleanId);
-    const isDemoSlug = ['proj-demo-12345', 'demo', 'proj demo 12345'].includes(cleanId);
-
-    if (!isUuid && !isDemoSlug) {
-      return NextResponse.json({ success: false, error: 'ID proyek tidak valid.' }, { status: 400 });
+    if (!cleanId || cleanId === "undefined" || cleanId === "null") {
+      return NextResponse.json({ success: false, error: "ID proyek kosong atau tidak terbaca dari URL." }, { status: 400 });
     }
 
-    let project = dbStore.getProjectById(cleanId, user.id, Boolean(user.isDemoAccount));
-
-    // Fallback self-healing or demo lookup for slugs
-    if (!project && isDemoSlug) {
-      project = dbStore.getProjectById('proj-demo-12345', user.id, Boolean(user.isDemoAccount));
+    // Handle demo/alias
+    const isDemoSlug = ['proj-demo-12345', 'demo', 'proj demo 12345', 'latest'].includes(cleanId);
+    
+    let project;
+    if (isDemoSlug || cleanId === 'latest') {
+        const all = dbStore.getProjects(user.id, Boolean(user.isDemoAccount), user.role, user.email, user.companyOrTitle);
+        if (cleanId === 'latest') {
+            project = all[all.length - 1];
+        } else {
+            project = dbStore.getProjectById('proj-demo-12345', user.id, Boolean(user.isDemoAccount));
+        }
+    } else {
+        const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(cleanId);
+        if (!isUuid) {
+            return NextResponse.json({ success: false, error: 'ID proyek tidak valid.' }, { status: 400 });
+        }
+        project = dbStore.getProjectById(cleanId, user.id, Boolean(user.isDemoAccount));
     }
 
     if (!project) {
-      return NextResponse.json({ success: false, error: 'Proyek tidak ditemukan.' }, { status: 404 });
+      return NextResponse.json({ success: false, error: 'Proyek tidak ditemukan di database.' }, { status: 404 });
     }
 
-    // Self-healing ownership link if unassigned
+    // Self-healing ownership
     if (!user.isDemoAccount) {
-      if (user.role === 'client' && !project.clientUserId) {
-        project.clientUserId = user.id;
-        dbStore.saveProject(project);
-      } else if (user.role === 'freelancer' && !project.freelancerUserId) {
-        project.freelancerUserId = user.id;
-        dbStore.saveProject(project);
+      const isOwner = project.clientUserId === user.id || project.freelancerUserId === user.id;
+      if (!isOwner) {
+        if (user.role === 'client' && !project.clientUserId) {
+            project.clientUserId = user.id;
+            dbStore.saveProject(project);
+        } else if (user.role === 'freelancer' && !project.freelancerUserId) {
+            project.freelancerUserId = user.id;
+            dbStore.saveProject(project);
+        } else {
+            return NextResponse.json({ success: false, error: 'Akses ditolak.' }, { status: 403 });
+        }
       }
     }
 
