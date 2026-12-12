@@ -1,0 +1,174 @@
+'use client';
+
+import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
+import { 
+  ShieldCheck, 
+  LayoutDashboard, 
+  FolderKanban, 
+  Sparkles, 
+  Wallet, 
+  FileText, 
+  Award, 
+  LogOut, 
+  Loader2, 
+  Building2, 
+  UserCheck 
+} from 'lucide-react';
+
+export function Navbar() {
+  const pathname = usePathname();
+  const router = useRouter();
+  const [user, setUser] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch('/api/auth/me')
+      .then(res => res.json())
+      .then(data => {
+        setUser(data.user);
+        setLoading(false);
+      })
+      .catch(() => setLoading(false));
+  }, []);
+
+  const handleLogout = async () => {
+    await fetch('/api/auth/logout', { method: 'POST' });
+    router.push('/');
+    router.refresh();
+  };
+
+  const handleSwitchRole = async (targetRole: 'client' | 'freelancer') => {
+    await fetch('/api/auth/demo-login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ role: targetRole }),
+    });
+    router.refresh();
+    window.location.reload();
+  };
+
+  const isClient = user?.role === 'client';
+
+  const clientNav = [
+    { label: 'Pusat Kontrol', href: '/dashboard', icon: LayoutDashboard },
+    { label: 'Proyek Saya', href: '/projects', icon: FolderKanban },
+    { label: 'Buat Kontrak AI', href: '/projects/new', icon: Sparkles },
+    { label: 'Brankas Escrow', href: '/ledger', icon: Wallet },
+    { label: 'Dokumen SPK', href: '/projects/demo/document', icon: FileText },
+  ];
+
+  const freelancerNav = [
+    { label: 'Meja Kerja', href: '/dashboard', icon: LayoutDashboard },
+    { label: 'Antrean Milestone', href: '/projects', icon: FolderKanban },
+    { label: 'Dompet & Pencairan', href: '/ledger', icon: Wallet },
+    { label: 'Dokumen SPK', href: '/projects/demo/document', icon: FileText },
+    { label: 'Sertifikat Reputasi', href: '/verify/VM-2026-KOPI94', icon: Award },
+  ];
+
+  const navItems = user ? (isClient ? clientNav : freelancerNav) : [];
+
+  return (
+    <header className={`sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm transition-all ${
+      user ? (isClient ? 'border-t-4 border-emerald-600' : 'border-t-4 border-indigo-600') : ''
+    }`}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4">
+        {/* Left: Brand & Role Badge */}
+        <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
+          <div className={`w-10 h-10 rounded-xl flex items-center justify-center shadow-md transition-all ${
+            user
+              ? (isClient ? 'bg-emerald-600 text-white shadow-emerald-600/20' : 'bg-indigo-600 text-white shadow-indigo-600/20')
+              : 'bg-emerald-600 text-white shadow-emerald-500/20'
+          }`}>
+            <ShieldCheck className="w-5 h-5 stroke-[2.5]" />
+          </div>
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="font-extrabold text-lg tracking-tight text-slate-950">
+                VeriMilestone <span className={user ? (isClient ? 'text-emerald-600' : 'text-indigo-600') : 'text-emerald-600'}>AI</span>
+              </span>
+              {user && (
+                <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wider ${
+                  isClient ? 'bg-emerald-100 text-emerald-800' : 'bg-indigo-100 text-indigo-800'
+                }`}>
+                  {isClient ? 'PORTAL KLIEN' : 'STUDIO FREELANCER'}
+                </span>
+              )}
+            </div>
+          </div>
+        </Link>
+
+        {/* Center Horizontal Links */}
+        {user && (
+          <nav className="hidden lg:flex items-center gap-1 bg-slate-100/80 p-1 rounded-xl border border-slate-200/80">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const isActive = pathname === item.href || (item.href !== '/dashboard' && item.href !== '/projects' && pathname?.startsWith(item.href));
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
+                    isActive
+                      ? (isClient ? 'bg-white text-emerald-800 shadow-xs border border-slate-200/80' : 'bg-white text-indigo-800 shadow-xs border border-slate-200/80')
+                      : 'text-slate-600 hover:text-slate-950 hover:bg-white/50'
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+        )}
+
+        {/* Right Controls */}
+        <div className="flex items-center gap-3 shrink-0">
+          {loading ? (
+            <Loader2 className="w-5 h-5 animate-spin text-slate-400" />
+          ) : user ? (
+            <div className="flex items-center gap-2.5">
+              {isClient ? (
+                <button
+                  onClick={() => handleSwitchRole('freelancer')}
+                  className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 font-bold text-xs hover:bg-indigo-100 transition-all"
+                >
+                  <UserCheck className="w-3.5 h-3.5" />
+                  <span>Beralih ke Demo Freelancer</span>
+                </button>
+              ) : (
+                <button
+                  onClick={() => handleSwitchRole('client')}
+                  className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold text-xs hover:bg-emerald-100 transition-all"
+                >
+                  <Building2 className="w-3.5 h-3.5" />
+                  <span>Beralih ke Demo Klien</span>
+                </button>
+              )}
+
+              <div className="text-right hidden md:block border-l border-slate-200 pl-3">
+                <p className="text-xs font-extrabold text-slate-950">{user.fullName}</p>
+                <p className="text-[10px] font-medium text-slate-500">{user.companyOrTitle}</p>
+              </div>
+
+              <button
+                onClick={handleLogout}
+                className="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 font-bold text-xs flex items-center gap-1.5 transition-all"
+                title="Keluar"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Keluar</span>
+              </button>
+            </div>
+          ) : (
+            <div className="flex items-center gap-2">
+              <Link href="/login" className="px-4 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-slate-950">Masuk</Link>
+              <Link href="/register" className="px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white shadow-sm hover:bg-slate-800 transition-all">Daftar Gratis</Link>
+            </div>
+          )}
+        </div>
+      </div>
+    </header>
+  );
+}

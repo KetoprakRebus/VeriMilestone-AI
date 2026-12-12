@@ -1,0 +1,449 @@
+{
+  "users": [
+    {
+      "id": "user-client-budi",
+      "fullName": "Budi Santoso",
+      "email": "budi@kopinusantara.id",
+      "passwordHash": "119bbc9e0f75f85cb9e2b2755e225c93:86377ed58a5ccbb081cf503018d0066f423ae3cfbc424962094aee5de5d51cecb3903beaf5d2febdf3f95526c8ca6582437bb4911fff1881e2a019834314f54f",
+      "role": "client",
+      "companyOrTitle": "PT Kopi Nusantara Sejahtera",
+      "avatarColor": "emerald",
+      "isDemoAccount": true,
+      "createdAt": "2026-12-12T05:36:51.209Z"
+    },
+    {
+      "id": "user-freelancer-andi",
+      "fullName": "Andi Pratama",
+      "email": "andi@studiokarya.id",
+      "passwordHash": "52a4c66337c1100f0f2c224c4eb0bd75:95199a5199d8ecb73d2a2fd8df3575f6b1a305637b362445156284f045894ce3a0047e5fcc1de7c1d79a9672e5210b33697210a620e8a1c1089d69252ac72ed0",
+      "role": "freelancer",
+      "companyOrTitle": "Studio Digital Karya",
+      "avatarColor": "indigo",
+      "isDemoAccount": true,
+      "createdAt": "2026-12-12T05:36:51.209Z"
+    },
+    {
+      "id": "user-0dhtluc",
+      "fullName": "Hengky",
+      "email": "hengkykurniawan1234567890@gmail.com",
+      "passwordHash": "340cd5bd03dd6c783cb98d7c8d3e5b27:b6ca9e8860b654014fb1b47fee70ed86cc198f0d9ce85709d2614c340712c4d1fc6ad75b1e4bb4211f3bcf50c86cf636672544d4c9398d1e425c6434c2e6f024",
+      "role": "client",
+      "companyOrTitle": "PT REKANAVA",
+      "avatarColor": "emerald",
+      "isDemoAccount": false,
+      "createdAt": "2026-12-12T08:13:50.150Z"
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-demo-12345",
+      "title": "Pengembangan Website E-Commerce & POS Kopi Nusantara",
+      "clientName": "PT Kopi Nusantara Sejahtera",
+      "freelancerName": "Studio Digital Karya",
+      "rawBrief": "Membutuhkan platform e-commerce lengkap dengan sistem POS kasir offline-to-online, integrasi pembayaran QRIS & VA, serta manajemen inventaris multi-cabang untuk jaringan kedai kopi nusantara.",
+      "totalBudget": 15000000,
+      "escrowBalance": 4500000,
+      "releasedAmount": 10500000,
+      "currency": "IDR",
+      "status": "active",
+      "isDemo": true,
+      "createdAt": "2026-12-12T00:46:00.815Z"
+    },
+    {
+      "id": "proj-5oeu91l",
+      "title": "pelayanan publik",
+      "clientName": "PT Kopi Nusantara Sejahtera",
+      "freelancerName": "Studio Digital Karya",
+      "rawBrief": "palayanan publik\n",
+      "totalBudget": 2000000,
+      "escrowBalance": 666666,
+      "releasedAmount": 0,
+      "currency": "IDR",
+      "status": "active",
+      "isDemo": false,
+      "createdAt": "2026-12-12T06:54:03.381Z"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "ms-1",
+      "projectId": "proj-demo-12345",
+      "orderIndex": 1,
+      "title": "Riset UX, Wireframe & Desain UI Responsif",
+      "description": "Pembuatan user flow, wireframe high-fidelity, dan desain antarmuka Figma untuk web store & aplikasi kasir.",
+      "amount": 4500000,
+      "dueDate": "2026-12-07T00:46:00.816Z",
+      "isAddOn": false,
+      "acceptanceCriteria": [
+        {
+          "id": "ac-1",
+          "label": "User flow checkout selesai dan disetujui klien",
+          "passed": true
+        },
+        {
+          "id": "ac-2",
+          "label": "Desain UI Figma mencakup mode mobile & desktop",
+          "passed": true
+        },
+        {
+          "id": "ac-3",
+          "label": "Design system warna brand Kopi Nusantara diterapkan",
+          "passed": true
+        }
+      ],
+      "status": "verified_released",
+      "deliverableUrl": "https://figma.com/@studio-digital-karya/kopi-nusantara-ui",
+      "deliverableNotes": "Seluruh wireframe dan desain Figma telah diselesaikan sesuai brief.",
+      "aiAuditReport": {
+        "overallScore": 96,
+        "summary": "Audit AI: Seluruh kriteria penerimaan terpenuhi dengan sangat baik. Tautan Figma valid dan dapat diakses.",
+        "criteriaResults": [
+          {
+            "id": "ac-1",
+            "passed": true,
+            "evidence": "Dikonfirmasi melalui interaksi prototype Figma."
+          },
+          {
+            "id": "ac-2",
+            "passed": true,
+            "evidence": "Halaman mobile & desktop tersedia lengkap."
+          },
+          {
+            "id": "ac-3",
+            "passed": true,
+            "evidence": "Warna brand #070B14 dan aksen emerald terdeteksi."
+          }
+        ],
+        "checkedAt": "2026-12-08T00:46:00.816Z",
+        "processingMs": 412
+      },
+      "submittedAt": "2026-12-08T00:46:00.816Z",
+      "releasedAt": "2026-12-09T00:46:00.816Z",
+      "createdAt": "2026-12-12T00:46:00.815Z"
+    },
+    {
+      "id": "ms-2",
+      "projectId": "proj-demo-12345",
+      "orderIndex": 2,
+      "title": "Pengembangan Frontend Katalog, Keranjang & Checkout",
+      "description": "Implementasi Next.js frontend, keranjang belanja interaktif, dan halaman checkout terintegrasi gateway.",
+      "amount": 6000000,
+      "dueDate": "2026-12-17T00:46:00.816Z",
+      "isAddOn": false,
+      "acceptanceCriteria": [
+        {
+          "id": "ac-201",
+          "label": "Katalog produk menampilkan filter kategori & pencarian cepat",
+          "passed": true
+        },
+        {
+          "id": "ac-202",
+          "label": "Keranjang belanja mendukung update quantity & kalkulasi ongkir",
+          "passed": true
+        },
+        {
+          "id": "ac-203",
+          "label": "Simulasi halaman checkout pembayaran QRIS berfungsi",
+          "passed": true
+        }
+      ],
+      "status": "verified_released",
+      "deliverableUrl": "https://staging.kopi-nusantara.test",
+      "deliverableNotes": "Staging frontend sudah online. Silakan uji coba alur belanja dan checkout.",
+      "aiAuditReport": {
+        "overallScore": 92,
+        "summary": "Audit AI: Staging URL merespon dengan status 200 OK. Halaman katalog dan keranjang aktif.",
+        "criteriaResults": [
+          {
+            "id": "ac-201",
+            "passed": true,
+            "evidence": "Pencarian produk dan filter merespon < 100ms."
+          },
+          {
+            "id": "ac-202",
+            "passed": true,
+            "evidence": "State keranjang tersimpan dengan benar di localStorage."
+          },
+          {
+            "id": "ac-203",
+            "passed": true,
+            "evidence": "Tombol QRIS payment gateway aktif."
+          }
+        ],
+        "checkedAt": "2026-12-11T23:46:00.816Z",
+        "processingMs": 580
+      },
+      "submittedAt": "2026-12-11T23:46:00.816Z",
+      "createdAt": "2026-12-12T00:46:00.815Z",
+      "releasedAt": "2026-12-12T06:56:15.334Z"
+    },
+    {
+      "id": "ms-3",
+      "projectId": "proj-demo-12345",
+      "orderIndex": 3,
+      "title": "Integrasi Dashboard Inventaris, Laporan & Deployment",
+      "description": "Penyusunan backend inventaris stok, laporan penjualan harian, dan deployment production server.",
+      "amount": 4500000,
+      "dueDate": "2026-12-27T00:46:00.816Z",
+      "isAddOn": false,
+      "acceptanceCriteria": [
+        {
+          "id": "ac-301",
+          "label": "Dashboard admin menampilkan grafik penjualan real-time",
+          "passed": false
+        },
+        {
+          "id": "ac-302",
+          "label": "Sistem peringatan stok menipis otomatis via WhatsApp",
+          "passed": false
+        },
+        {
+          "id": "ac-303",
+          "label": "Deployment production di Vercel / Cloud VPS stabil",
+          "passed": false
+        }
+      ],
+      "status": "escrow_funded",
+      "createdAt": "2026-12-12T00:46:00.815Z"
+    },
+    {
+      "id": "ms-w88g8i5",
+      "projectId": "proj-5oeu91l",
+      "orderIndex": 1,
+      "title": "Riset, Arsitektur & Desain UI/UX Utama",
+      "description": "Penyusunan alur pengguna, wireframe, dan desain antarmuka responsif.",
+      "amount": 666666,
+      "dueDate": "2026-12-19T06:54:03.381Z",
+      "isAddOn": false,
+      "acceptanceCriteria": [
+        {
+          "id": "ac-101",
+          "label": "Wireframe dan UI design disetujui klien",
+          "passed": false
+        },
+        {
+          "id": "ac-102",
+          "label": "Arsitektur sistem dan database disepakati",
+          "passed": false
+        }
+      ],
+      "status": "escrow_funded",
+      "createdAt": "2026-12-12T06:54:03.381Z"
+    },
+    {
+      "id": "ms-zrw2wby",
+      "projectId": "proj-5oeu91l",
+      "orderIndex": 2,
+      "title": "Pengembangan Core Fitur & Integrasi API",
+      "description": "Implementasi fungsionalitas inti, frontend, dan koneksi backend/gateway.",
+      "amount": 666668,
+      "dueDate": "2026-12-26T06:54:03.382Z",
+      "isAddOn": false,
+      "acceptanceCriteria": [
+        {
+          "id": "ac-201",
+          "label": "Fitur utama berfungsi tanpa error di staging",
+          "passed": false
+        },
+        {
+          "id": "ac-202",
+          "label": "Integrasi pembayaran / eksternal API sukses",
+          "passed": false
+        }
+      ],
+      "status": "pending_deposit",
+      "createdAt": "2026-12-12T06:54:03.381Z"
+    },
+    {
+      "id": "ms-op8mueo",
+      "projectId": "proj-5oeu91l",
+      "orderIndex": 3,
+      "title": "Testing QA, UAT Klien & Deployment Production",
+      "description": "Pengujian QA menyeluruh, revisi akhir, dan peluncuran ke production.",
+      "amount": 666666,
+      "dueDate": "2027-01-02T06:54:03.382Z",
+      "isAddOn": false,
+      "acceptanceCriteria": [
+        {
+          "id": "ac-301",
+          "label": "Uji coba UAT oleh klien lolos 100%",
+          "passed": false
+        },
+        {
+          "id": "ac-302",
+          "label": "Aplikasi online di server production stabil",
+          "passed": false
+        }
+      ],
+      "status": "pending_deposit",
+      "createdAt": "2026-12-12T06:54:03.381Z"
+    }
+  ],
+  "escrowLedger": [
+    {
+      "id": "led-1",
+      "projectId": "proj-demo-12345",
+      "milestoneId": "ms-1",
+      "entryType": "deposit_in",
+      "paymentChannel": "QRIS_INSTANT",
+      "idempotencyKey": "idemp-demo-dep-1",
+      "amount": 4500000,
+      "escrowBalanceBefore": 0,
+      "escrowBalanceAfter": 4500000,
+      "actorRole": "client",
+      "notes": "Deposit dana milestone 1 dikunci di brankas escrow",
+      "createdAt": "2026-12-06T00:46:00.816Z"
+    },
+    {
+      "id": "led-2",
+      "projectId": "proj-demo-12345",
+      "milestoneId": "ms-1",
+      "entryType": "milestone_release",
+      "paymentChannel": "ESCROW_VAULT",
+      "idempotencyKey": "idemp-demo-rel-1",
+      "amount": 4500000,
+      "escrowBalanceBefore": 4500000,
+      "escrowBalanceAfter": 0,
+      "actorRole": "client",
+      "notes": "Pencairan dana milestone 1 ke freelancer setelah verifikasi sukses",
+      "createdAt": "2026-12-09T00:46:00.816Z"
+    },
+    {
+      "id": "led-3",
+      "projectId": "proj-demo-12345",
+      "milestoneId": "ms-2",
+      "entryType": "deposit_in",
+      "paymentChannel": "VA_BCA",
+      "idempotencyKey": "idemp-demo-dep-2",
+      "amount": 6000000,
+      "escrowBalanceBefore": 0,
+      "escrowBalanceAfter": 6000000,
+      "actorRole": "client",
+      "notes": "Deposit dana milestone 2 dikunci di brankas escrow",
+      "createdAt": "2026-12-10T00:46:00.816Z"
+    },
+    {
+      "id": "led-vcmzmqj",
+      "projectId": "proj-5oeu91l",
+      "milestoneId": "ms-w88g8i5",
+      "entryType": "deposit_in",
+      "paymentChannel": "QRIS_INSTANT",
+      "idempotencyKey": "idemp-1797058452494-s4sl",
+      "amount": 666666,
+      "escrowBalanceBefore": 0,
+      "escrowBalanceAfter": 666666,
+      "actorRole": "client",
+      "notes": "Deposit dana untuk milestone \"Riset, Arsitektur & Desain UI/UX Utama\" via QRIS_INSTANT",
+      "createdAt": "2026-12-12T06:54:13.532Z"
+    },
+    {
+      "id": "led-se2i045",
+      "projectId": "proj-demo-12345",
+      "milestoneId": "ms-2",
+      "entryType": "milestone_release",
+      "paymentChannel": "ESCROW_VAULT",
+      "idempotencyKey": "idemp-rel-1797058574961-nosw",
+      "amount": 6000000,
+      "escrowBalanceBefore": 6000000,
+      "escrowBalanceAfter": 0,
+      "actorRole": "client",
+      "notes": "Pencairan dana milestone \"Pengembangan Frontend Katalog, Keranjang & Checkout\" kepada freelancer",
+      "createdAt": "2026-12-12T06:56:15.350Z"
+    },
+    {
+      "id": "led-3pmeuz6",
+      "projectId": "proj-demo-12345",
+      "milestoneId": "ms-3",
+      "entryType": "deposit_in",
+      "paymentChannel": "QRIS_INSTANT",
+      "idempotencyKey": "idemp-1797058582807-6pg9",
+      "amount": 4500000,
+      "escrowBalanceBefore": 0,
+      "escrowBalanceAfter": 4500000,
+      "actorRole": "client",
+      "notes": "Deposit dana untuk milestone \"Integrasi Dashboard Inventaris, Laporan & Deployment\" via QRIS_INSTANT",
+      "createdAt": "2026-12-12T06:56:22.856Z"
+    }
+  ],
+  "projectMessages": [
+    {
+      "id": "msg-1",
+      "projectId": "proj-demo-12345",
+      "senderRole": "client",
+      "senderName": "Budi Santoso (PT Kopi Nusantara)",
+      "content": "Halo Tim Studio Digital, desain UI Milestone 1 sudah sangat bagus dan sesuai dengan ekspektasi kami!",
+      "isScopeCreep": false,
+      "createdAt": "2026-12-09T00:46:00.816Z"
+    },
+    {
+      "id": "msg-2",
+      "projectId": "proj-demo-12345",
+      "senderRole": "freelancer",
+      "senderName": "Rina (Lead Developer Studio)",
+      "content": "Terima kasih Pak Budi! Kami lanjut ke pengerjaan frontend katalog dan checkout ya sesuai milestone 2.",
+      "isScopeCreep": false,
+      "createdAt": "2026-12-10T00:46:00.816Z"
+    },
+    {
+      "id": "msg-3",
+      "projectId": "proj-demo-12345",
+      "senderRole": "ai_guardian",
+      "senderName": "VeriMilestone AI Guardian",
+      "content": "Brankas Escrow untuk Milestone 2 sebesar Rp 6.000.000 telah diamankan. Pengerjaan dapat dilanjutkan.",
+      "isScopeCreep": false,
+      "createdAt": "2026-12-10T00:46:00.816Z"
+    },
+    {
+      "id": "msg-n94nmdn",
+      "projectId": "proj-5oeu91l",
+      "senderRole": "ai_guardian",
+      "senderName": "VeriMilestone AI Guardian",
+      "content": "Kontrak proyek \"pelayanan publik\" berhasil disusun secara otomatis oleh AI menjadi 3 milestone pembayaran. Silakan lakukan deposit escrow untuk memulai.",
+      "isScopeCreep": false,
+      "createdAt": "2026-12-12T06:54:03.381Z"
+    },
+    {
+      "id": "msg-msc2lvi",
+      "projectId": "proj-5oeu91l",
+      "senderRole": "ai_guardian",
+      "senderName": "VeriMilestone AI Guardian",
+      "content": "Brankas Escrow berhasil didanai sebesar Rp 666.666 melalui QRIS_INSTANT. Dana dikunci dengan aman.",
+      "isScopeCreep": false,
+      "createdAt": "2026-12-12T06:54:13.546Z"
+    },
+    {
+      "id": "msg-5o28q4h",
+      "projectId": "proj-demo-12345",
+      "senderRole": "ai_guardian",
+      "senderName": "VeriMilestone AI Guardian",
+      "content": "Dana sebesar Rp 6.000.000 untuk milestone \"Pengembangan Frontend Katalog, Keranjang & Checkout\" telah diverifikasi dan dicairkan ke rekening freelancer.",
+      "isScopeCreep": false,
+      "createdAt": "2026-12-12T06:56:15.362Z"
+    },
+    {
+      "id": "msg-jqupl5z",
+      "projectId": "proj-demo-12345",
+      "senderRole": "ai_guardian",
+      "senderName": "VeriMilestone AI Guardian",
+      "content": "Brankas Escrow berhasil didanai sebesar Rp 4.500.000 melalui QRIS_INSTANT. Dana dikunci dengan aman.",
+      "isScopeCreep": false,
+      "createdAt": "2026-12-12T06:56:22.874Z"
+    }
+  ],
+  "verificationCertificates": [
+    {
+      "id": "cert-1",
+      "certificateCode": "VM-2026-KOPI94",
+      "projectId": "proj-demo-12345",
+      "freelancerName": "Andi Pratama",
+      "freelancerStudio": "Studio Digital Karya",
+      "clientName": "PT Kopi Nusantara Sejahtera",
+      "projectTitle": "Pengembangan Website E-Commerce & POS Kopi Nusantara",
+      "totalContractValue": 15000000,
+      "aiQualityScore": 94,
+      "disputeCount": 0,
+      "sha256Fingerprint": "af34bc88a1b2d3c4e5f6",
+      "issuedAt": "2026-12-12T06:15:35.799Z"
+    }
+  ]
+}
