@@ -27,6 +27,6 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ id: st
 
 async function ProjectWorkspaceInner({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const decodedId = decodeURIComponent(id);
+  const decodedId = id && id !== "undefined" && id !== "null" ? decodeURIComponent(id) : "";
   return <ProjectWorkspaceClient projectId={decodedId} />;
 }
