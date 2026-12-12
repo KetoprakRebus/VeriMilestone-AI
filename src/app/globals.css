@@ -12,11 +12,16 @@
   color-scheme: light;
 }
 
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 body {
   background-color: #F5F7FB;
   color: #0F172A;
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
   background-image: 
     radial-gradient(circle at 10% 5%, rgba(16, 185, 129, 0.08), transparent 40%),
     radial-gradient(circle at 90% 15%, rgba(14, 165, 233, 0.08), transparent 40%),

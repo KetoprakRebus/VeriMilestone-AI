@@ -18,7 +18,7 @@ export default function Home() {
             Platform Escrow Cerdas & Penjaga Ruang Lingkup Kerja Berbasis AI
           </div>
           
-          <h1 className="text-5xl md:text-7xl font-extrabold text-slate-950 mb-6 tracking-tighter">
+          <h1 className="text-3xl sm:text-5xl lg:text-7xl font-extrabold text-slate-950 mb-6 tracking-tighter leading-tight break-words">
             Kerja Freelance Aman, <br />
             <AnimatedHeadlineWord />
           </h1>
@@ -28,11 +28,11 @@ export default function Home() {
             Membangun kolaborasi jujur antara Klien dan Freelancer di Indonesia.
           </p>
 
-          <div className="flex items-center justify-center gap-4">
-            <Link href="/projects/new" className="px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-500 text-white font-bold text-lg shadow-lg shadow-emerald-500/25 hover:scale-105 transition-all">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full max-w-md sm:max-w-none mx-auto px-4">
+            <Link href="/projects/new" className="w-full sm:w-auto flex justify-center whitespace-nowrap px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-500 text-white font-bold text-lg shadow-lg shadow-emerald-500/25 hover:scale-105 transition-all">
               Mulai Buat Kontrak AI →
             </Link>
-            <Link href="/dashboard" className="px-8 py-4 rounded-2xl bg-white text-slate-900 border border-slate-200 font-bold text-lg hover:bg-slate-50 transition-all shadow-sm">
+            <Link href="/dashboard" className="w-full sm:w-auto flex justify-center whitespace-nowrap px-6 py-3.5 rounded-2xl bg-white text-slate-900 border border-slate-200 font-bold text-lg hover:bg-slate-50 transition-all shadow-sm">
               Lihat Dasbor Proyek
             </Link>
           </div>
